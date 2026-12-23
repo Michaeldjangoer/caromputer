@@ -1,0 +1,146 @@
+{% extends "pages/base.html" %}
+
+{% block title %}TechLovers — Cars. Computers. Your people.{% endblock %}
+{% block description %}TechLovers is a worldwide social platform being built for car and computer lovers, home to Manufacturers, IndeSome, AutoLovers, and Carender.{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">Worldwide community foundation</p>
+      <h1 id="hero-title">Cars.<br>Computers.<br><span class="hero__stamp">Your people.</span></h1>
+      <p class="hero__lead">TechLovers is a worldwide social platform being built for people who live and breathe cars and computers &mdash; from the garage to the desk, from the track to the terminal.</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#brands">Meet the brands <span aria-hidden="true">&#8595;</span></a>
+        <a class="button" href="#principles">How we&rsquo;re building it</a>
+      </div>
+      <ul class="hero__facts" aria-label="Project facts">
+        <li><strong>04</strong><span>sub-brands</span></li>
+        <li><strong>01</strong><span>shared foundation</span></li>
+        <li><strong>00</strong><span>external CDNs</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <aside class="system-card" aria-label="TechLovers system map">
+        <span class="system-card__tag" aria-hidden="true">Foundation / 2026</span>
+        <div class="system-card__top">
+          <span>TL / System map</span>
+          <span class="status"><i aria-hidden="true"></i>Online</span>
+        </div>
+        <div class="system-card__stage">
+          <span class="system-card__serial" aria-hidden="true">001</span>
+          <span class="system-card__barcode" aria-hidden="true"></span>
+          <span class="system-card__monogram" aria-hidden="true">TL<span>/</span></span>
+        </div>
+        <div class="system-card__grid">
+          <div>
+            <span class="micro">01 / Computers</span>
+            <strong>Build. Break. Rebuild.</strong>
+          </div>
+          <div>
+            <span class="micro">02 / Cars</span>
+            <strong>Design. Drive. Obsess.</strong>
+          </div>
+        </div>
+        <div class="system-card__foot">
+          <span>Worldwide / Always curious</span>
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="ticker ticker--band" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Computers</span><i></i><span>Cars</span><i></i><span>Design</span><i></i><span>Culture</span><i></i><span>Community</span><i></i>
+    <span>Computers</span><i></i><span>Cars</span><i></i><span>Design</span><i></i><span>Culture</span><i></i><span>Community</span><i></i>
+    <span>Computers</span><i></i><span>Cars</span><i></i><span>Design</span><i></i><span>Culture</span><i></i><span>Community</span><i></i>
+    <span>Computers</span><i></i><span>Cars</span><i></i><span>Design</span><i></i><span>Culture</span><i></i><span>Community</span><i></i>
+  </div>
+</div>
+
+<section class="brands section" id="brands" aria-labelledby="brands-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>01</span>The brands</p>
+        <h2 id="brands-title">Four rooms.<br>One house.</h2>
+      </div>
+      <p class="section-head__copy">TechLovers is the shared roof. Each sub-brand owns a distinct corner of car and computer culture &mdash; and for now, each one is a clearly marked placeholder.</p>
+    </div>
+
+    <div class="brand-grid">
+      {% for brand in brands %}
+      <a class="brand-card theme--{{ brand.slug }}" href="{% url brand.url_name %}">
+        <div class="brand-card__top">
+          <span class="brand-card__number">Brand / {{ brand.number }}</span>
+          <span class="brand-card__badge" aria-hidden="true">{{ brand.monogram }}</span>
+        </div>
+        <p class="brand-card__discipline">{{ brand.discipline }}</p>
+        <h3>{{ brand.name }}</h3>
+        <p class="brand-card__tagline">{{ brand.tagline }}</p>
+        <p class="brand-card__summary">{{ brand.summary }}</p>
+        <div class="brand-card__foot">
+          <span>Open placeholder</span>
+          <span class="brand-card__arrow" aria-hidden="true">&#8594;</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="principles section section--dark" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="section-head section-head--dark">
+      <div>
+        <p class="section-kicker section-kicker--volt"><span>02</span>How we&rsquo;re building it</p>
+        <h2 id="principles-title">Start narrow.<br>Stay useful.</h2>
+      </div>
+      <p class="section-head__copy">TechLovers should feel like one family without becoming one giant tangle. These are the rules for the foundation.</p>
+    </div>
+
+    <ol class="principle-grid">
+      <li class="principle">
+        <span class="principle__number">01</span>
+        <h3>Shared roots,<br>separate rooms</h3>
+        <p>One parent brand and one shared foundation. Each community keeps its own voice instead of inheriting a pile of duplicated features.</p>
+      </li>
+      <li class="principle">
+        <span class="principle__number">02</span>
+        <h3>Fast on slow<br>networks</h3>
+        <p>Server-rendered HTML, plain CSS, system fonts, and zero external CDNs. The platform should feel quick even when the connection does not.</p>
+      </li>
+      <li class="principle">
+        <span class="principle__number">03</span>
+        <h3>Carender stays<br>Carender</h3>
+        <p>The existing Carender Django app remains independent for now. We reserve its seat in the family before deciding how deep integration goes.</p>
+      </li>
+      <li class="principle">
+        <span class="principle__number">04</span>
+        <h3>Global from<br>day one</h3>
+        <p>Built for a worldwide audience from the first line of copy. English comes first; other languages and local communities follow.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="container closing__inner">
+    <div>
+      <p class="section-kicker"><span>03</span>Next stop</p>
+      <h2 id="closing-title">Pick a room.<br>Pull up a chair.</h2>
+    </div>
+    <div class="closing__aside">
+      <p>Four worlds are reserved. Product features come next &mdash; carefully, one vertical slice at a time.</p>
+      <div class="closing__actions">
+        <a class="button button--primary" href="#brands">Browse the brands <span aria-hidden="true">&#8593;</span></a>
+        <a class="button" href="{% url 'brand-carender' %}">Where Carender fits <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ brand.name }} — TechLovers{% endblock %}
+{% block description %}{{ brand.name }} is a sub-brand of TechLovers: {{ brand.tagline }}{% endblock %}
+{% block body_class %}brand-page theme--{{ brand.slug }}{% endblock %}
+
+{% block content %}
+<article class="brand-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">TechLovers</a>
+      <span aria-hidden="true">/</span>
+      <a href="{% url 'home' %}#brands">Brands</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ brand.name }}</span>
+    </nav>
+
+    <div class="brand-hero__grid">
+      <header class="brand-hero__copy">
+        <p class="brand-index">
+          <span class="brand-index__swatch" aria-hidden="true"></span>
+          Brand {{ brand.number }} / 04 &mdash; {{ brand.discipline }}
+        </p>
+        <h1>{{ brand.name }}</h1>
+        <p class="brand-hero__tagline">{{ brand.tagline }}</p>
+        <p class="brand-hero__description">{{ brand.description }}</p>
+        {% if brand.slug == "carender" %}
+        <p class="brand-hero__source">
+          The working application lives in its own repository for now:
+          <a href="https://github.com/Michaeldjangoer/cdsm" rel="noopener">Michaeldjangoer/cdsm <span aria-hidden="true">&#8599;</span></a>
+        </p>
+        {% endif %}
+      </header>
+
+      <aside class="placeholder-card" aria-labelledby="placeholder-title">
+        <div class="placeholder-card__top">
+          <span>Room status</span>
+          <span class="status-pill">Placeholder</span>
+        </div>
+        <h2 id="placeholder-title">This room is reserved.</h2>
+        <p class="placeholder-card__lead">This page is a real route on the new TechLovers foundation, but it is not a finished product. No accounts, feeds, listings, or portfolios live here yet.</p>
+
+        <div class="placeholder-card__section">
+          <h3>What belongs here later</h3>
+          <ol class="placeholder-list">
+            {% for item in brand.focus %}
+            <li>
+              <span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+              <p>{{ item }}</p>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+
+        <p class="placeholder-card__note">Next platform decision: shared auth or the Carender integration path.</p>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<section class="brand-switcher" aria-labelledby="switcher-title">
+  <div class="container">
+    <div class="brand-switcher__head">
+      <h2 id="switcher-title">Keep exploring</h2>
+      <a href="{% url 'home' %}#brands">All brands <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="brand-switcher__grid">
+      {% for other in other_brands %}
+      <a class="brand-switcher__item theme--{{ other.slug }}" href="{% url other.url_name %}">
+        <span class="brand-switcher__num">{{ other.number }}</span>
+        <span class="brand-switcher__name">{{ other.name }}</span>
+        <span class="brand-switcher__arrow" aria-hidden="true">&#8594;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

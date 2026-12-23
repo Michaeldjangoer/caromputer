@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TechLovers{% endblock %}</title>
+  <meta name="description" content="{% block description %}TechLovers is a worldwide social platform being built for car and computer lovers, home to Manufacturers, IndeSome, AutoLovers, and Carender.{% endblock %}">
+  <meta name="theme-color" content="#0d100f">
+  <link rel="icon" href="{% static 'web/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'web/css/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "pages/_header.html" %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "pages/_footer.html" %}
+</body>
+</html>
