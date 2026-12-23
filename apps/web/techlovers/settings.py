@@ -47,6 +47,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -106,3 +107,7 @@ SECURE_REFERRER_POLICY = "same-origin"
 if not DEBUG:
     # Render terminates TLS and forwards the original scheme to gunicorn.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    CSRF_COOKIE_SECURE = True
+    # Start with a modest HSTS lifetime; Render serves the service over HTTPS.
+    SECURE_HSTS_SECONDS = 3600
