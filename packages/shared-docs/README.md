@@ -1,6 +1,6 @@
 # Shared Docs (Placeholder)
 
-Reserved for references that more than one TechLovers client or service will
+Reserved for references that more than one Caromputer client or service will
 consume directly, for example:
 
 - API conventions and error formats;

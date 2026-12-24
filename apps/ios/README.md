@@ -1,6 +1,6 @@
 # iOS Client (Placeholder)
 
-This folder is reserved for the future TechLovers iOS app. There is no client
+This folder is reserved for the future Caromputer iOS app. There is no client
 code here yet.
 
 ## What must exist before scaffolding
@@ -15,5 +15,5 @@ code here yet.
 
 - Works on slow or unstable connections and degrades clearly offline.
 - Bundles fonts and icons instead of fetching them at startup.
-- Uses the shared TechLovers tokens and English-first copy.
+- Uses the shared Caromputer tokens and English-first copy.
 - Does not copy Carender code or data models into the client.

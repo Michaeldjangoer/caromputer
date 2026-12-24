@@ -1,81 +1,131 @@
 # Brand Map
 
-TechLovers is the parent platform. The four sub-brands below are established as
-names, directions, and placeholder routes only. None of them has product logic
-in this repository yet.
+Caromputer is the parent platform. It has nine sub-brands: four on the car and
+design side, five on the computer side.
+
+> Only Carender is an active external product codebase today; other verticals
+> are brand placeholders. Auth + blog are the shared foundation layer.
 
 ## Hierarchy
 
 ```text
-TechLovers
-├── Manufacturers
-├── IndeSome
-├── AutoLovers
-└── Carender
+Caromputer
+├── Car side
+│   ├── Carender
+│   ├── Carazyer
+│   ├── Carbuilder
+│   └── Inder
+└── Computer side
+    ├── Gamler
+    ├── Harler
+    ├── Sofer
+    ├── Sier
+    └── Qumer
 ```
 
-All four belong to the same family and will share the TechLovers foundation
-where it makes sense (identity, design language, navigation, and later shared
-platform services). Each keeps its own audience, voice, and feature roadmap.
+All nine belong to the same family and share the Caromputer shell, design
+language, accounts, and blog. Each keeps its own audience, voice, and future
+feature roadmap.
 
 ## Sub-brands at a glance
 
-| # | Brand | Discipline | Placeholder route | Accent token | Future direction |
-| --- | --- | --- | --- | --- | --- |
-| 01 | **Manufacturers** | Industry & engineering | `/manufacturers/` | `--color-ember` | Company profiles, model histories, engineering stories, and how things are made |
-| 02 | **IndeSome** | Industrial design | `/indesome/` | `--color-volt` | Independent industrial design portfolios, process work, and critique |
-| 03 | **AutoLovers** | Car culture | `/autolovers/` | `--color-circuit` | Ownership stories, build logs, technical talk, meets, and local communities |
-| 04 | **Carender** | Car design & portfolio | `/carender/` | `--color-sky` | Car design community, portfolios, and a future marketplace — existing app stays separate for now |
+| # | Brand | Side | Discipline | Route | Accent token | Status / future direction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | **Carender** | Car | Car design & portfolio | `/carender/` | `--color-sky` | Active external product in its own repo; car design, renders, portfolios, future marketplace |
+| 02 | **Carazyer** | Car | Car culture & enthusiast community | `/carazyer/` | `--color-circuit` | Brand placeholder; car culture, builds, drives, community |
+| 03 | **Carbuilder** | Car | Manufacturers, makers & production | `/carbuilder/` | `--color-ember` | Brand placeholder; companies, makers, production side |
+| 04 | **Inder** | Car | Industrial design | `/inder/` | `--color-volt` | Brand placeholder; industrial design, process, portfolios |
+| 05 | **Gamler** | Computer | Games & gaming | `/gamler/` | `--color-ember` | Brand placeholder; games, gaming culture, craft |
+| 06 | **Harler** | Computer | Hardware | `/harler/` | `--color-circuit` | Brand placeholder; hardware, builds, repairs, silicon |
+| 07 | **Sofer** | Computer | Software | `/sofer/` | `--color-sky` | Brand placeholder; software, tools, code, systems |
+| 08 | **Sier** | Computer | Superintelligence & advanced AI | `/sier/` | `--color-volt` | Brand placeholder; advanced AI discussion and learning |
+| 09 | **Qumer** | Computer | Quantum computing | `/qumer/` | `--color-ember` | Brand placeholder; quantum computing topics |
 
 Accent colors are defined in `packages/design-tokens/tokens.css` and
 `tokens.json`. Accent backgrounds are paired with ink text, never white text.
 
 ## Brand notes
 
-### Manufacturers
+### Carender
+
+- **Tagline:** Car design, renders, portfolio, and a future marketplace.
+- **Audience:** Car designers and the community around car design work.
+- **Existing product:** A working Django codebase lives in
+  <https://github.com/Michaeldjangoer/cdsm>. The older repository is
+  <https://github.com/rookiecoderantony/cdsm>.
+- **Boundary:** The working Carender product lives in its own repository for
+  now. Nothing from Carender/CDSM has been copied or merged into this
+  repository, and Caromputer accounts are not connected to it yet. See
+  [`carender.md`](carender.md).
+
+### Carazyer
+
+- **Tagline:** For people who feel the road.
+- **Audience:** Drivers, builders, collectors, and trackside regulars.
+- **Not yet:** Feeds, car profiles, events, clubs, or messaging.
+
+### Carbuilder
 
 - **Tagline:** Inside the companies that build the machines.
 - **Audience:** Makers, engineers, designers, factory-floor storytellers, and
   people who want the human story behind a badge.
 - **Not yet:** Company database, spec sheets, reviews, or B2B features.
 
-### IndeSome
+### Inder
 
 - **Tagline:** Industrial design, from first sketch to final form.
 - **Audience:** Independent industrial designers and people who care how
   objects are researched, shaped, and finished.
 - **Not yet:** Portfolio uploads, follows, briefs, or hiring tools.
 
-### AutoLovers
+### Gamler
 
-- **Tagline:** For people who feel the road.
-- **Audience:** Drivers, builders, collectors, and trackside regulars.
-- **Not yet:** Feeds, car profiles, events, clubs, or messaging.
+- **Tagline:** Games, play, and the people who make them.
+- **Audience:** Players, designers, modders, and critics.
+- **Not yet:** Game libraries, reviews database, clans, or match tools.
 
-### Carender
+### Harler
 
-- **Tagline:** Car design, portfolios, and a future marketplace.
-- **Audience:** Car designers and the community around car design work.
-- **Existing product:** A working Django codebase lives in
-  <https://github.com/Michaeldjangoer/cdsm>. The older repository is
-  <https://github.com/rookiecoderantony/cdsm>.
-- **Not yet:** Any copied or merged Carender feature. See
-  [`carender.md`](carender.md).
+- **Tagline:** The machines under the desk and in your hands.
+- **Audience:** PC builders, repairers, hardware enthusiasts, and chip watchers.
+- **Not yet:** Build guides database, price tracking, or marketplace listings.
+
+### Sofer
+
+- **Tagline:** Code, tools, and the systems we ship.
+- **Audience:** Developers, designers, and technical writers.
+- **Not yet:** Code hosting, snippets, job boards, or collaboration tools.
+
+### Sier
+
+- **Tagline:** Advanced AI, discussed with clear eyes.
+- **Audience:** Learners, researchers, builders, and people following advanced
+  AI and superintelligence.
+- **Not yet:** Courses, model leaderboards, or chat tools.
+
+### Qumer
+
+- **Tagline:** Quantum computing, from qubits to the road ahead.
+- **Audience:** Curious learners and working researchers.
+- **Not yet:** Simulators, course tracks, or research databases.
 
 ## Naming and copy rules
 
-- `TechLovers` is one word, capital **T** and capital **L**.
-- `IndeSome` keeps the capital **S** in the middle.
-- `AutoLovers` is one word, capital **A** and capital **L**.
+- `Caromputer` is one word, capital **C** only.
+- `Carender`, `Carazyer`, `Carbuilder`, `Gamler`, `Harler`, `Sofer`, `Sier`,
+  and `Qumer` are one word each, capital first letter only.
+- `Inder` is one word, capital **I** only.
 - Use the sub-brand names as proper nouns, not as generic descriptions
-  (`AutoLovers`, not "the Auto Lovers").
-- The parent brand is written as `TechLovers`, never `Tech Lovers` or
-  `TechLovers™`.
+  (`Carazyer`, not "the Carazyer").
+- The parent brand is written as `Caromputer`, never `Car Computer` or
+  `Caromputer™`.
 - English is the source language for all user-facing copy in this phase.
   Write direct, concrete sentences. Avoid hype, fake urgency, and claims about
   features that do not exist.
 - A placeholder must say that it is a placeholder. Do not describe planned
   features in the present tense.
+- Carender is the exception in status, not in scope: its page must say clearly
+  that the working product lives in its own repository for now.
 
 ## Where brand data lives
 

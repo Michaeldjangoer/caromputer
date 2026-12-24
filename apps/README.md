@@ -1,10 +1,10 @@
 # Apps
 
-Each runnable TechLovers client lives in its own folder here.
+Each runnable Caromputer client lives in its own folder here.
 
 | Folder | Client | Status |
 | --- | --- | --- |
-| [`web/`](web/README.md) | Django website and future shared web product surface | Runnable |
+| [`web/`](web/README.md) | Django website and shared web foundation | Runnable |
 | [`android/`](android/README.md) | Future Android client | Placeholder only |
 | [`ios/`](ios/README.md) | Future iOS client | Placeholder only |
 | [`macos/`](macos/README.md) | Future macOS client | Placeholder only |

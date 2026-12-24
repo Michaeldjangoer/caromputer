@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: tech-lovers-web
+    name: caromputer-web
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
-    startCommand: gunicorn --chdir apps/web techlovers.wsgi:application
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate --noinput
+    startCommand: gunicorn --chdir apps/web caromputer.wsgi:application
     healthCheckPath: /healthz/
     envVars:
       - key: PYTHON_VERSION
@@ -17,3 +17,13 @@ services:
         value: ".onrender.com,localhost,127.0.0.1,[::1]"
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
         value: "https://*.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: caromputer-db
+          property: connectionString
+
+databases:
+  - name: caromputer-db
+    plan: basic-0
+    databaseName: caromputer
+    user: caromputer

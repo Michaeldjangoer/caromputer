@@ -1,6 +1,6 @@
-# Contributing to TechLovers
+# Contributing to Caromputer
 
-Thanks for helping build TechLovers. This repository is in its foundation
+Thanks for helping build Caromputer. This repository is in its foundation
 stage, so small, focused changes are more useful than large speculative ones.
 
 ## Before you start
@@ -18,8 +18,12 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS / Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
+python manage.py migrate
 python manage.py runserver
 ```
+
+Create an account at `/accounts/register/`, or run
+`python manage.py createsuperuser`. A public profile is created automatically.
 
 Run the checks before committing:
 
@@ -32,9 +36,12 @@ python manage.py test
 
 - **Brand placeholder pages:** improve clarity and accessibility without
   inventing product features that have not been agreed.
+- **Shared foundation:** auth, profiles, blog, and design tokens. Keep changes
+  within the current scope: no comments, likes, uploads, marketplace, or
+  notifications without an agreed slice.
 - **Documentation:** sharpen the vision, architecture notes, or brand map.
-- **Shared foundations:** design tokens, small reusable assets, and offline-
-  friendly tooling.
+- **Offline-friendly tooling:** local assets, system fonts, and graceful
+  fallbacks.
 - **Future vertical slices:** only after an issue or maintainer decision
   defines the scope.
 
@@ -44,20 +51,23 @@ python manage.py test
   Django with plain CSS. Discuss new frameworks or services before adding them.
 - **Design for unreliable networks.** Do not add CDN-hosted fonts, scripts,
   styles, or essential images. Prefer local assets, system fonts, and graceful
-  fallbacks.
+  fallbacks. Forms must work without JavaScript.
 - **English first.** User-facing copy starts in English; Persian and other
   localizations can follow once the content model is stable.
 - **No secrets in git.** Use environment variables and commit only safe
   examples such as `.env.example`.
-- **Protect the boundaries.** Sub-brands share the TechLovers shell and design
+- **Protect the boundaries.** Sub-brands share the Caromputer shell and design
   language, but Carender's existing Django code stays in its own repository
-  until an integration plan is accepted.
+  until an integration plan is accepted. Only Carender is an active external
+  product codebase today; other verticals are brand placeholders.
+- **Sanitize user HTML.** Blog bodies are Markdown rendered on the server and
+  sanitized with `nh3`. Do not mark raw user input safe.
 - **Accessibility is part of done.** Use semantic HTML, visible focus states,
   sufficient contrast, and reduced-motion fallbacks.
 
 ## Commits and branches
 
-- Branch from `main`, for example `docs/brand-map` or `feat/web-health-check`.
+- Branch from `main`, for example `docs/brand-map` or `feat/web-blog`.
 - Write imperative commit messages with a clear scope:
   - `feat(web): ...`
   - `fix(web): ...`

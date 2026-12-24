@@ -21,5 +21,7 @@ Use `NNNN-short-title.md`, for example:
 
 ## Open decisions
 
-- **ADR-001 — Identity and the Carender boundary.** See
+- **ADR-001 — Shared auth with Carender or first real content.** See
   [`../carender.md`](../carender.md) and [`../roadmap.md`](../roadmap.md).
+  Caromputer now has its own accounts and blog; the next decision is whether to
+  connect identity with Carender or focus on real content first.

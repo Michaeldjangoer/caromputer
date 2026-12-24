@@ -1,6 +1,6 @@
-# TechLovers Design Tokens
+# Caromputer Design Tokens
 
-Shared visual primitives for the TechLovers website and future clients.
+Shared visual primitives for the Caromputer website and future clients.
 
 ## Files
 
@@ -29,16 +29,21 @@ and keep the names aligned (`color.ember` in JSON is `--color-ember` in CSS).
 
 | Class / brand key | Color token | Used by |
 | --- | --- | --- |
-| `theme--manufacturers` / `manufacturers` | `ember` | Manufacturers |
-| `theme--indesome` / `indesome` | `volt` | IndeSome |
-| `theme--autolovers` / `autolovers` | `circuit` | AutoLovers |
 | `theme--carender` / `carender` | `sky` | Carender |
+| `theme--carazyer` / `carazyer` | `circuit` | Carazyer |
+| `theme--carbuilder` / `carbuilder` | `ember` | Carbuilder |
+| `theme--inder` / `inder` | `volt` | Inder |
+| `theme--gamler` / `gamler` | `ember` | Gamler |
+| `theme--harler` / `harler` | `circuit` | Harler |
+| `theme--sofer` / `sofer` | `sky` | Sofer |
+| `theme--sier` / `sier` | `volt` | Sier |
+| `theme--qumer` / `qumer` | `ember` | Qumer |
 
 Components read the accent through `var(--brand)` and should provide an
 `ember` fallback when used outside a themed element.
 
 ## How the web app loads them
 
-`STATICFILES_DIRS` in `apps/web/techlovers/settings.py` includes this folder.
+`STATICFILES_DIRS` in `apps/web/caromputer/settings.py` includes this folder.
 Templates load `{% static 'tokens.css' %}` before the site stylesheet. In
 production WhiteNoise serves a compressed, hashed copy.
