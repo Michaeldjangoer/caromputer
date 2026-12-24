@@ -2,9 +2,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-intro">
-        <a class="brand-lockup brand-lockup--light" href="{% url 'home' %}" aria-label="TechLovers home">
-          <span class="brand-lockup__mark" aria-hidden="true">TL<span>/</span></span>
-          <span class="brand-lockup__word">TechLovers</span>
+        <a class="brand-lockup brand-lockup--light" href="{% url 'home' %}" aria-label="Caromputer home">
+          <span class="brand-lockup__mark" aria-hidden="true">C<span>/</span></span>
+          <span class="brand-lockup__word">Caromputer</span>
         </a>
         <p>A worldwide home for people who take cars and computers personally.</p>
       </div>
@@ -19,15 +19,19 @@
       <nav class="footer-col" aria-label="Project">
         <h2>Project</h2>
         <ul>
+          <li><a href="{% url 'blog:list' %}">Blog</a></li>
+          {% if not request.user.is_authenticated %}
+          <li><a href="{% url 'accounts:register' %}">Create an account</a></li>
+          {% endif %}
           <li><a href="https://github.com/Michaeldjangoer/tech-lovers" rel="noopener">GitHub repository <span aria-hidden="true">&#8599;</span></a></li>
           <li><a href="https://github.com/Michaeldjangoer/tech-lovers/blob/main/CONTRIBUTING.md" rel="noopener">Contributing <span aria-hidden="true">&#8599;</span></a></li>
           <li><a href="https://github.com/Michaeldjangoer/tech-lovers/blob/main/LICENSE" rel="noopener">MIT License <span aria-hidden="true">&#8599;</span></a></li>
         </ul>
       </nav>
     </div>
-    <div class="footer-word" aria-hidden="true">TECHLOVERS<span>/</span></div>
+    <div class="footer-word" aria-hidden="true">CAROMPUTER<span>/</span></div>
     <div class="footer-bottom">
-      <span>&copy; 2026 TechLovers contributors.</span>
+      <span>&copy; 2026 Caromputer contributors.</span>
       <span>MIT licensed. No CDNs. No trackers.</span>
     </div>
   </div>

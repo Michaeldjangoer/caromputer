@@ -1,0 +1,54 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Log in - Caromputer{% endblock %}
+{% block description %}Log in to your Caromputer account to manage your profile and blog posts.{% endblock %}
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Caromputer</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Log in</span>
+    </nav>
+    <div class="page-hero__inner">
+      <div>
+        <p class="eyebrow">Welcome back</p>
+        <h1>Log in.</h1>
+        <p class="page-hero__lead">Pick up your profile and posts where you left them. Use your Caromputer username and password.</p>
+      </div>
+      <aside class="page-hero__note">
+        <span class="micro">No password reset yet</span>
+        <p>Email delivery is not part of this slice. Keep your password safe; an admin can help with account recovery.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section form-section">
+  <div class="container form-layout">
+    <div class="form-card">
+      <div class="form-card__head">
+        <span class="micro">Member access</span>
+        <h2>Log in</h2>
+      </div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "pages/_form_fields.html" %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div class="form-actions">
+          <button class="button button--primary" type="submit">Log in <span aria-hidden="true">&#8594;</span></button>
+          <a class="text-link" href="{% url 'accounts:register' %}">Need an account? Register</a>
+        </div>
+      </form>
+    </div>
+    <aside class="form-aside">
+      <p class="section-kicker"><span>02</span>Why an account?</p>
+      <h2>Write and keep a profile.</h2>
+      <p class="form-aside__copy">Accounts are the shared foundation layer for Caromputer. They are not connected to Carender yet; that integration is still a separate decision.</p>
+      <a class="button" href="{% url 'blog:list' %}">Browse the blog</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

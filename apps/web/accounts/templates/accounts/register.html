@@ -1,0 +1,57 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Register - Caromputer{% endblock %}
+{% block description %}Create a Caromputer account to publish posts and keep a public profile.{% endblock %}
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Caromputer</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Register</span>
+    </nav>
+    <div class="page-hero__inner">
+      <div>
+        <p class="eyebrow">Shared foundation</p>
+        <h1>Create your account.</h1>
+        <p class="page-hero__lead">One Caromputer account gives you a public profile and a place to write. No feeds, no noise, no external trackers.</p>
+      </div>
+      <aside class="page-hero__note">
+        <span class="micro">What you get</span>
+        <p>Public profile, profile editing, and your own blog posts. That is the whole scope for now.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section form-section">
+  <div class="container form-layout">
+    <div class="form-card">
+      <div class="form-card__head">
+        <span class="micro">New account</span>
+        <h2>Register</h2>
+      </div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "pages/_form_fields.html" %}
+        <div class="form-actions">
+          <button class="button button--primary" type="submit">Create account <span aria-hidden="true">&#8594;</span></button>
+          <a class="text-link" href="{% url 'accounts:login' %}">Already have an account? Log in</a>
+        </div>
+      </form>
+    </div>
+    <aside class="form-aside">
+      <p class="section-kicker"><span>01</span>Good to know</p>
+      <h2>Simple by design.</h2>
+      <ul class="check-list">
+        <li>Your email is for account contact and is never shown on your profile.</li>
+        <li>Your username appears in your public profile URL.</li>
+        <li>You can edit your display name, bio, and links at any time.</li>
+        <li>Passwords are checked against Django&rsquo;s standard strength rules.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

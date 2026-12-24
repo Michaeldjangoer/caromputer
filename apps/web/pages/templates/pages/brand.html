@@ -1,14 +1,14 @@
 {% extends "pages/base.html" %}
 
-{% block title %}{{ brand.name }} — TechLovers{% endblock %}
-{% block description %}{{ brand.name }} is a sub-brand of TechLovers: {{ brand.tagline }}{% endblock %}
+{% block title %}{{ brand.name }} - Caromputer{% endblock %}
+{% block description %}{{ brand.name }} is a sub-brand of Caromputer: {{ brand.tagline }}{% endblock %}
 {% block body_class %}brand-page theme--{{ brand.slug }}{% endblock %}
 
 {% block content %}
 <article class="brand-hero">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{% url 'home' %}">TechLovers</a>
+      <a href="{% url 'home' %}">Caromputer</a>
       <span aria-hidden="true">/</span>
       <a href="{% url 'home' %}#brands">Brands</a>
       <span aria-hidden="true">/</span>
@@ -19,15 +19,15 @@
       <header class="brand-hero__copy">
         <p class="brand-index">
           <span class="brand-index__swatch" aria-hidden="true"></span>
-          Brand {{ brand.number }} / 04 &mdash; {{ brand.discipline }}
+          Brand {{ brand.number }} / 09 &mdash; {{ brand.side }} side &mdash; {{ brand.discipline }}
         </p>
         <h1>{{ brand.name }}</h1>
         <p class="brand-hero__tagline">{{ brand.tagline }}</p>
         <p class="brand-hero__description">{{ brand.description }}</p>
-        {% if brand.slug == "carender" %}
+        {% if brand.external_url %}
         <p class="brand-hero__source">
-          The working application lives in its own repository for now:
-          <a href="https://github.com/Michaeldjangoer/cdsm" rel="noopener">Michaeldjangoer/cdsm <span aria-hidden="true">&#8599;</span></a>
+          The working Carender product lives in its own repository for now:
+          <a href="{{ brand.external_url }}" rel="noopener">{{ brand.external_label }} <span aria-hidden="true">&#8599;</span></a>
         </p>
         {% endif %}
       </header>
@@ -35,11 +35,15 @@
       <aside class="placeholder-card" aria-labelledby="placeholder-title">
         <div class="placeholder-card__top">
           <span>Room status</span>
+          {% if brand.external_url %}
+          <span class="status-pill">External product</span>
+          {% else %}
           <span class="status-pill">Placeholder</span>
+          {% endif %}
         </div>
-        <h2 id="placeholder-title">This room is reserved.</h2>
-        <p class="placeholder-card__lead">This page is a real route on the new TechLovers foundation, but it is not a finished product. No accounts, feeds, listings, or portfolios live here yet.</p>
-
+        {% if brand.external_url %}
+        <h2 id="placeholder-title">The working product lives in its own repo.</h2>
+        <p class="placeholder-card__lead">Carender is an active external product codebase today. This page is only a placeholder in the Caromputer foundation; no Carender code has been copied or merged here.</p>
         <div class="placeholder-card__section">
           <h3>What belongs here later</h3>
           <ol class="placeholder-list">
@@ -51,8 +55,26 @@
             {% endfor %}
           </ol>
         </div>
-
-        <p class="placeholder-card__note">Next platform decision: shared auth or the Carender integration path.</p>
+        <p class="placeholder-card__note">Next platform decision: shared auth with Carender or the first real content on Caromputer.</p>
+        <div class="placeholder-card__actions">
+          <a class="button button--primary" href="{{ brand.external_url }}" rel="noopener">Open Carender repo <span aria-hidden="true">&#8599;</span></a>
+        </div>
+        {% else %}
+        <h2 id="placeholder-title">This room is reserved.</h2>
+        <p class="placeholder-card__lead">This page is a real route on the Caromputer foundation, but it is not a finished product. No feeds, listings, or portfolios live here yet.</p>
+        <div class="placeholder-card__section">
+          <h3>What belongs here later</h3>
+          <ol class="placeholder-list">
+            {% for item in brand.focus %}
+            <li>
+              <span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+              <p>{{ item }}</p>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        <p class="placeholder-card__note">This vertical is a brand placeholder for now. The shared foundation layer is accounts and the blog.</p>
+        {% endif %}
       </aside>
     </div>
   </div>

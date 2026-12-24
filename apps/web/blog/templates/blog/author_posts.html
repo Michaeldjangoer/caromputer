@@ -1,0 +1,88 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Posts by {{ profile.public_name }} - Caromputer Blog{% endblock %}
+{% block description %}All Caromputer blog posts by {{ profile.public_name }}.{% endblock %}
+{% block body_class %}blog-page{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Caromputer</a>
+      <span aria-hidden="true">/</span>
+      <a href="{% url 'blog:list' %}">Blog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ profile.public_name }}</span>
+    </nav>
+    <div class="page-hero__inner">
+      <div>
+        <p class="eyebrow">Author archive</p>
+        <h1>Posts by {{ profile.public_name }}.</h1>
+        <p class="page-hero__lead">@{{ author.username }} &middot; {{ posts|length }} post{{ posts|length|pluralize }}{% if is_owner %} including scheduled posts{% endif %}.</p>
+        <div class="page-hero__actions">
+          <a class="button" href="{% url 'accounts:profile_detail' username=author.username %}">View profile</a>
+          {% if is_owner %}
+          <a class="button button--primary" href="{% url 'blog:create' %}">New post <span aria-hidden="true">&#8594;</span></a>
+          {% endif %}
+        </div>
+      </div>
+      <aside class="page-hero__note">
+        <span class="micro">Author</span>
+        <p>{% if profile.bio %}{{ profile.bio|truncatewords:24 }}{% else %}This member has not added a bio yet.{% endif %}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section blog-section" aria-labelledby="author-posts-title">
+  <div class="container">
+    <div class="list-head">
+      <div>
+        <p class="section-kicker"><span>01</span>Archive</p>
+        <h2 id="author-posts-title">All posts</h2>
+      </div>
+      <a class="text-link" href="{% url 'blog:list' %}">All community posts <span aria-hidden="true">&#8594;</span></a>
+    </div>
+
+    {% if posts %}
+    <div class="post-list">
+      {% for post in posts %}
+      <article class="post-card">
+        <div class="post-card__meta">
+          <span>{{ post.published_at|date:"M j, Y" }}</span>
+          <span aria-hidden="true">/</span>
+          <span>{{ profile.public_name }}</span>
+          {% if not post.is_published %}
+          <span class="status-pill status-pill--scheduled">Scheduled</span>
+          {% endif %}
+        </div>
+        <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p class="post-card__excerpt">{{ post.excerpt }}</p>
+        <div class="post-card__foot">
+          <a class="text-link" href="{{ post.get_absolute_url }}">Read post <span aria-hidden="true">&#8594;</span></a>
+          {% if is_owner %}
+          <span class="post-card__owner-actions">
+            <a class="text-link" href="{% url 'blog:edit' slug=post.slug %}">Edit</a>
+            <a class="text-link text-link--danger" href="{% url 'blog:delete' slug=post.slug %}">Delete</a>
+          </span>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="micro">No posts yet</span>
+      <h3>{{ profile.public_name }} has not published anything yet.</h3>
+      {% if is_owner %}
+      <p>Your author archive is ready. Write the first post whenever you are.</p>
+      <a class="button button--primary" href="{% url 'blog:create' %}">Write your first post <span aria-hidden="true">&#8594;</span></a>
+      {% else %}
+      <p>Check back later, or browse the latest posts from the community.</p>
+      <a class="button" href="{% url 'blog:list' %}">Browse the blog</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

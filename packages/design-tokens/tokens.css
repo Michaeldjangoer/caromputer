@@ -1,5 +1,5 @@
 /*
- * TechLovers design tokens.
+ * Caromputer design tokens.
  * Keep values aligned with tokens.json. These are plain CSS custom properties
  * so the website works without a build step, external fonts, or a CDN.
  */
@@ -63,18 +63,38 @@
 }
 
 /* Sub-brand accents. Pair accent backgrounds with ink text for contrast. */
-.theme--manufacturers {
-  --brand: var(--color-ember);
+.theme--carender {
+  --brand: var(--color-sky);
 }
 
-.theme--indesome {
-  --brand: var(--color-volt);
-}
-
-.theme--autolovers {
+.theme--carazyer {
   --brand: var(--color-circuit);
 }
 
-.theme--carender {
+.theme--carbuilder {
+  --brand: var(--color-ember);
+}
+
+.theme--inder {
+  --brand: var(--color-volt);
+}
+
+.theme--gamler {
+  --brand: var(--color-ember);
+}
+
+.theme--harler {
+  --brand: var(--color-circuit);
+}
+
+.theme--sofer {
   --brand: var(--color-sky);
+}
+
+.theme--sier {
+  --brand: var(--color-volt);
+}
+
+.theme--qumer {
+  --brand: var(--color-ember);
 }

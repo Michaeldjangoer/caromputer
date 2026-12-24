@@ -1,0 +1,69 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{% if is_edit %}Edit post{% else %}New post{% endif %} - Caromputer Blog{% endblock %}
+{% block description %}{% if is_edit %}Edit your Caromputer blog post.{% else %}Write a new post for the Caromputer blog.{% endif %}{% endblock %}
+{% block body_class %}blog-page{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Caromputer</a>
+      <span aria-hidden="true">/</span>
+      <a href="{% url 'blog:list' %}">Blog</a>
+      <span aria-hidden="true">/</span>
+      {% if is_edit %}
+      <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Edit</span>
+      {% else %}
+      <span aria-current="page">New post</span>
+      {% endif %}
+    </nav>
+    <div class="page-hero__inner">
+      <div>
+        <p class="eyebrow">{% if is_edit %}Owner editing{% else %}Member writing{% endif %}</p>
+        <h1>{% if is_edit %}Edit post.{% else %}Write a post.{% endif %}</h1>
+        <p class="page-hero__lead">{% if is_edit %}Update the title, slug, body, or publish date. Only you can edit or delete this post.{% else %}Markdown in, clean HTML out. Only you can edit or delete what you publish.{% endif %}</p>
+      </div>
+      <aside class="page-hero__note">
+        <span class="micro">Markdown quick start</span>
+        <p><code>## Heading</code>, <code>**bold**</code>, <code>- list</code>, <code>[link](https://example.com)</code>, and fenced code blocks all work.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section form-section">
+  <div class="container form-layout form-layout--wide">
+    <div class="form-card">
+      <div class="form-card__head">
+        <span class="micro">{% if is_edit %}Editing {{ post.slug }}{% else %}New draft{% endif %}</span>
+        <h2>Post details</h2>
+      </div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "pages/_form_fields.html" %}
+        <div class="form-actions">
+          <button class="button button--primary" type="submit">{% if is_edit %}Save changes{% else %}Publish post{% endif %} <span aria-hidden="true">&#8594;</span></button>
+          <a class="text-link" href="{{ cancel_url }}">Cancel</a>
+          {% if is_edit %}
+          <a class="text-link text-link--danger" href="{% url 'blog:delete' slug=post.slug %}">Delete post</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+    <aside class="form-aside">
+      <p class="section-kicker"><span>01</span>Writing notes</p>
+      <h2>Keep it useful.</h2>
+      <ul class="check-list">
+        <li>Lead with the point. Detail comes after.</li>
+        <li>Use headings to make long posts skimmable.</li>
+        <li>Raw HTML is sanitized; scripts and styles are removed.</li>
+        <li>Future publish dates stay hidden from public lists until then.</li>
+        <li>No image uploads, comments, or likes in this slice.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

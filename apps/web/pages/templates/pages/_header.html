@@ -1,19 +1,29 @@
 <header class="site-header">
   <div class="ticker" aria-hidden="true">
     <div class="container ticker__inner">
-      <span class="ticker__label"><i></i>TechLovers / Global community foundation</span>
+      <span class="ticker__label"><i></i>Caromputer / Global community foundation</span>
       <span class="ticker__side">Cars &times; Computers &times; Culture</span>
     </div>
   </div>
   <div class="container site-nav">
-    <a class="brand-lockup" href="{% url 'home' %}" aria-label="TechLovers home">
-      <span class="brand-lockup__mark" aria-hidden="true">TL<span>/</span></span>
-      <span class="brand-lockup__word">TechLovers</span>
+    <a class="brand-lockup" href="{% url 'home' %}" aria-label="Caromputer home">
+      <span class="brand-lockup__mark" aria-hidden="true">C<span>/</span></span>
+      <span class="brand-lockup__word">Caromputer</span>
     </a>
     <nav class="site-nav__links" aria-label="Primary">
+      <a href="{% url 'home' %}">Home</a>
       <a href="{% url 'home' %}#brands">Brands</a>
-      <a href="{% url 'home' %}#principles">Principles</a>
-      <a class="site-nav__ext" href="https://github.com/Michaeldjangoer/tech-lovers" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+      <a href="{% url 'blog:list' %}">Blog</a>
+      {% if request.user.is_authenticated %}
+      <a href="{% url 'accounts:profile_self' %}">Profile</a>
+      <form class="nav-form" method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-button">Log out</button>
+      </form>
+      {% else %}
+      <a href="{% url 'accounts:login' %}">Log in</a>
+      <a class="nav-cta" href="{% url 'accounts:register' %}">Register</a>
+      {% endif %}
     </nav>
   </div>
 </header>

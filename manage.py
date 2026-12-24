@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Django management entry point for the TechLovers web app."""
+"""Django management entry point for the Caromputer web app."""
 
 import os
 import sys
@@ -11,7 +11,7 @@ def main():
     web_root = repo_root / "apps" / "web"
     sys.path.insert(0, str(web_root))
 
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "techlovers.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "caromputer.settings")
 
     from django.core.management import execute_from_command_line
 
