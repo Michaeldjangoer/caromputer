@@ -81,6 +81,9 @@ mapping, and copy rules.
   Profile / Log out. The footer lists all nine sub-brands.
 - Shared design tokens in `packages/design-tokens/`, loaded directly by the
   website with no build step.
+- Minimal, non-runnable **client skeletons** under `clients/` for Android, iOS,
+  Windows, and macOS. All four plan to use Flutter (Dart) and currently contain
+  only a README, `pubspec.yaml`, and a placeholder `lib/main.dart`.
 - A `/healthz/` endpoint for uptime checks.
 - A Render blueprint with a managed PostgreSQL database.
 - Tests covering pages, auth, profiles, blog permissions, Markdown
@@ -93,7 +96,8 @@ Deliberately **not** included in this slice:
 - Marketplace, listings, payments, orders, or commissions.
 - Courses, feeds, or real-time features.
 - Any copy or merge of the Carender/CDSM feature set.
-- Android, iOS, or macOS client code.
+- Runnable client apps, client screens, or API calls; `clients/` holds only
+  skeletons.
 
 ## How Carender fits
 
@@ -120,15 +124,17 @@ The options and open questions are captured in
 ```text
 tech-lovers/                  Repository slug; the product is Caromputer
 ├── apps/
-│   ├── web/                  Django web app (the only runnable app today)
-│   │   ├── caromputer/       Settings, root URLs, WSGI/ASGI, health view
-│   │   ├── pages/            Landing, brand directory, placeholder pages
-│   │   ├── accounts/         Registration, login/logout, profiles
-│   │   ├── blog/             Posts, Markdown rendering, author archives
-│   │   └── static/           Local CSS and favicon; no external assets
-│   ├── android/              Future client placeholder
-│   ├── ios/                  Future client placeholder
-│   └── macos/                Future client placeholder
+│   └── web/                  Django web app (the only runnable app today)
+│       ├── caromputer/       Settings, root URLs, WSGI/ASGI, health view
+│       ├── pages/            Landing, brand directory, placeholder pages
+│       ├── accounts/         Registration, login/logout, profiles
+│       ├── blog/             Posts, Markdown rendering, author archives
+│       └── static/           Local CSS and favicon; no external assets
+├── clients/                  Non-runnable Flutter client skeletons
+│   ├── android/              README + pubspec.yaml + placeholder main.dart
+│   ├── ios/                  README + pubspec.yaml + placeholder main.dart
+│   ├── windows/              README + pubspec.yaml + placeholder main.dart
+│   └── macos/                README + pubspec.yaml + placeholder main.dart
 ├── packages/
 │   ├── design-tokens/        Shared tokens (JSON + CSS custom properties)
 │   └── shared-docs/          Future cross-client references
@@ -324,11 +330,15 @@ Details and rules for future clients: [`docs/offline-development.md`](docs/offli
 
 ## Next step
 
-The next milestone is a decision: **shared auth with Carender or first real
-content on Caromputer**. If shared auth is chosen, start with an ADR that maps
-Carender's user model and URL/deployment boundary before writing integration
+The next product milestone is a decision: **shared auth with Carender or first
+real content on Caromputer**. If shared auth is chosen, start with an ADR that
+maps Carender's user model and URL/deployment boundary before writing integration
 code. If content comes first, seed the blog and brand pages with real editorial
 work while keeping the current scope guardrails.
+
+For clients, the next step is the shared API contract and authentication
+approach, followed by the first Flutter shell. The four `clients/` folders are
+only skeletons until then.
 
 ## Contributing
 

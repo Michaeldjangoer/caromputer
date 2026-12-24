@@ -78,8 +78,9 @@ These are placeholders for planning, not commitments:
   seed accounts/posts for launch.
 - **One sub-brand community:** a narrow vertical for one brand (for example
   Harler build logs or Carazyer road notes) built on the shared identity layer.
-- **Native clients:** Android, iOS, and macOS apps after the API and auth model
-  are stable.
+- **Cross-platform clients:** initial Flutter skeletons exist under `clients/`
+  for Android, iOS, Windows, and macOS. Real shells and API calls wait for the
+  shared API contract and auth model.
 - **Localization:** Persian and other languages after English content
   stabilizes.
 

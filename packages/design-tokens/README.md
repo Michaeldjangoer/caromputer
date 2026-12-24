@@ -8,7 +8,7 @@ Shared visual primitives for the Caromputer website and future clients.
   on `:root`, plus `.theme--<brand>` classes that map each sub-brand to an
   accent token.
 - **`tokens.json`** — the same values in machine-readable form for future
-  Android, iOS, macOS, and tooling consumers.
+  Android, iOS, Windows, macOS, and tooling consumers.
 
 There is no generator or build step in this phase. Update both files together
 and keep the names aligned (`color.ember` in JSON is `--color-ember` in CSS).

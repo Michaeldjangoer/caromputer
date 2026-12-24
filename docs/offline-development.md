@@ -91,7 +91,8 @@ and acceptable. No font files are downloaded.
 
 ## Future client guidelines
 
-Before adding Android, iOS, or macOS code, apply the same constraints:
+Before adding Android, iOS, Windows, or macOS code to the skeletons under
+`clients/`, apply the same constraints:
 
 - bundle fonts and icons in the app rather than fetching them at startup;
 - cache API responses and show useful offline/error states;

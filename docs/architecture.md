@@ -7,8 +7,8 @@ abstractions.
 ## Context
 
 Caromputer is a parent platform with nine sub-brands and a long-term need for
-web, Android, iOS, and macOS clients. It also has a working, separate Django
-application called Carender. The foundation therefore has two jobs:
+web, Android, iOS, Windows, and macOS clients. It also has a working, separate
+Django application called Carender. The foundation therefore has two jobs:
 
 1. Give the shared brand and future clients a clean home.
 2. Ship a real, deployable shared layer now: accounts, public profiles, and a
@@ -37,9 +37,10 @@ application called Carender. The foundation therefore has two jobs:
 | Path | Responsibility | Status |
 | --- | --- | --- |
 | `apps/web/` | The public website and shared web foundation | Runnable |
-| `apps/android/` | Future Android client | Placeholder README only |
-| `apps/ios/` | Future iOS client | Placeholder README only |
-| `apps/macos/` | Future macOS client | Placeholder README only |
+| `clients/android/` | Future Flutter Android client | Initial skeleton only |
+| `clients/ios/` | Future Flutter iOS client | Initial skeleton only |
+| `clients/windows/` | Future Flutter Windows desktop client | Initial skeleton only |
+| `clients/macos/` | Future Flutter macOS desktop client | Initial skeleton only |
 | `packages/design-tokens/` | Shared colors, type stacks, spacing, motion, and brand accent classes | Active |
 | `packages/shared-docs/` | Future cross-client references such as API conventions and glossaries | Placeholder README only |
 | `docs/` | Architecture, brand map, integration notes, roadmap, and workflow docs | Active |
@@ -149,18 +150,23 @@ apps yet.
 
 ## Future clients
 
-`apps/android/`, `apps/ios/`, and `apps/macos/` are placeholders so the
-repository shape is clear. No client scaffolding is chosen yet. Before code
-lands in one of them, the project should have:
+`clients/android/`, `clients/ios/`, `clients/windows/`, and `clients/macos/`
+are initial skeletons so the repository shape and one stack direction are
+clear. **Flutter (Dart)** is the chosen target stack for all four, with thin
+platform-specific code only where a platform genuinely needs it. See
+[`clients/README.md`](../clients/README.md).
 
-- a stable, documented API contract for the feature being built;
-- an authentication approach that works for native clients;
-- a decision on whether native apps are fully native, cross-platform, or a
-  thin wrapper around shared web flows;
+Each folder currently contains only a README, a placeholder `pubspec.yaml`, and
+a placeholder `lib/main.dart`. No platform runners, dependencies, screens, or
+API calls exist yet. Before real code lands, the project should have:
+
+- a stable, documented, versioned JSON API contract in `apps/web/`;
+- an authentication approach that works for mobile and desktop clients;
+- version, bundle identifier, signing, and release decisions for each platform;
 - a plan for consuming `packages/design-tokens/tokens.json` without drifting
   from the CSS values.
 
-Until then, these folders intentionally contain only short README files.
+Until then, these folders intentionally stay non-runnable.
 
 ## Shared packages
 
