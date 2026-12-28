@@ -277,15 +277,18 @@ repository.
 
 `render.yaml` defines one Python web service and one PostgreSQL database:
 
-- Build: `pip install -r requirements.txt && python manage.py collectstatic
-  --no-input && python manage.py migrate --noinput`
-- Start: `gunicorn --chdir apps/web caromputer.wsgi:application`
+- Build: `bash build.sh` (installs `requirements.txt`, runs `collectstatic
+  --no-input`, then `migrate --noinput`)
+- Start: `gunicorn --chdir apps/web --bind 0.0.0.0:$PORT
+  caromputer.wsgi:application`
 - Health check: `/healthz/`
-- Environment: `DJANGO_DEBUG=0`, a generated `DJANGO_SECRET_KEY`,
-  `.onrender.com` host/origin allowances, and `DATABASE_URL` from
-  `caromputer-db`.
-- Database: `caromputer-db` (`basic-0` plan; adjust in Render if your account
-  uses a different plan).
+- Environment: `DJANGO_DEBUG=0`, `PYTHON_VERSION=3.13.7`, a generated
+  `DJANGO_SECRET_KEY`, `.onrender.com` host/origin allowances, and
+  `DATABASE_URL` from `caromputer-db`.
+- Database: `caromputer-db` (`free` plan). Free Render Postgres databases expire
+  30 days after creation and can be upgraded from the Render dashboard if you
+  need persistent storage beyond that; change `plan` in `render.yaml` to a paid
+  tier such as `0.1c-256mb` instead if you want to avoid the expiry.
 
 WhiteNoise serves collected, compressed static files in production; the
 development server serves them directly. With `DJANGO_DEBUG=0`, the app also

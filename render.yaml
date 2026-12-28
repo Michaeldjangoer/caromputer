@@ -3,8 +3,8 @@ services:
     name: caromputer-web
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate --noinput
-    startCommand: gunicorn --chdir apps/web caromputer.wsgi:application
+    buildCommand: bash build.sh
+    startCommand: "gunicorn --chdir apps/web --bind 0.0.0.0:$PORT caromputer.wsgi:application"
     healthCheckPath: /healthz/
     envVars:
       - key: PYTHON_VERSION
@@ -24,6 +24,6 @@ services:
 
 databases:
   - name: caromputer-db
-    plan: basic-0
+    plan: free
     databaseName: caromputer
     user: caromputer
